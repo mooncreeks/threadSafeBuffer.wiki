@@ -15,6 +15,20 @@ scenario: a multithreaded business system writes data to memory, while a synchro
 In order to achieve read/write separation, double buffering, one reading and one writing are adopted.
 **Since std::map is not thread safe, it needs to be locked when reading and writing.**
 
+``public:`
+`    BufferProc();`
+`    ~BufferProc();`
+`    int init();`
+`    RuleEventCountMap * get();`
+`    int set(int key, int field_key, int field_value);`
+`    void clear();`
+`private:`
+`    MutexLock buffer_map_mutex;`
+`    RuleEventCountMap *buffer_map_A_ptr;`
+`    RuleEventCountMap *buffer_map_B_ptr;`
+`    RuleEventCountMap *buffer_map_producer_ptr;`
+`    RuleEventCountMap *buffer_map_consumer_ptr;	`
+};``
 
 init() is used to initialize the double buffer
 
